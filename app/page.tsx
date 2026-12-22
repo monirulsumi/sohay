@@ -7,6 +7,7 @@ import ActionButtons from "@/components/ActionButtons";
 import EmergencyRow from "@/components/EmergencyRow";
 import MoreHelp from "@/components/MoreHelp";
 import JoinBanner from "@/components/JoinBanner";
+import ListenBar from "@/components/ListenBar";
 
 export default function Home() {
   const [lang, setLang] = useState<"bn" | "en">("bn");
@@ -24,6 +25,7 @@ export default function Home() {
       <EmergencyRow />
       <MoreHelp />
       <JoinBanner />
+      <ListenBar />
     </main>
   );
 }

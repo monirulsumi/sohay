@@ -8,6 +8,7 @@ import EmergencyRow from "@/components/EmergencyRow";
 import MoreHelp from "@/components/MoreHelp";
 import JoinBanner from "@/components/JoinBanner";
 import ListenBar from "@/components/ListenBar";
+import BottomNav from "@/components/BottomNav";
 
 export default function Home() {
   const [lang, setLang] = useState<"bn" | "en">("bn");
@@ -26,6 +27,7 @@ export default function Home() {
       <MoreHelp />
       <JoinBanner />
       <ListenBar />
+      <BottomNav lang={lang} />
     </main>
   );
 }

@@ -1,18 +1,11 @@
 "use client";
 
-import { MapPin, Globe, ChevronDown, Bell } from "lucide-react";
+import { Globe, Bell } from "lucide-react";
+import CitySelect from "./CitySelect";
 
 const texts = {
-  bn: {
-    brand: "সহায়",
-    tagline: "একে অপরের পাশে",
-    city: "ঢাকা",
-  },
-  en: {
-    brand: "Sohay",
-    tagline: "Side by side",
-    city: "Dhaka",
-  },
+  bn: { brand: "সহায়", tagline: "একে অপরের পাশে" },
+  en: { brand: "Sohay", tagline: "Side by side" },
 };
 
 type Props = {
@@ -35,14 +28,7 @@ export default function Header({ lang, onToggleLang }: Props) {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            id="city-button"
-            className="flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-medium text-green-800 transition duration-200 hover:scale-105 hover:bg-green-100 hover:shadow-lg"
-          >
-            <MapPin className="h-4 w-4" />
-            {t.city}
-            <ChevronDown className="h-4 w-4" />
-          </button>
+          <CitySelect />
 
           <button
             id="language-button"

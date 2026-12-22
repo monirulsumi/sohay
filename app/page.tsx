@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import SearchBar from "@/components/SearchBar";
 import ActionButtons from "@/components/ActionButtons";
 import EmergencyRow from "@/components/EmergencyRow";
+import MoreHelp from "@/components/MoreHelp";
 
 export default function Home() {
   const [lang, setLang] = useState<"bn" | "en">("bn");
@@ -18,6 +19,7 @@ export default function Home() {
       <SearchBar lang={lang} />
       <ActionButtons lang={lang} />
       <EmergencyRow />
+      <MoreHelp />
     </main>
   );
 }

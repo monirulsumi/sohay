@@ -9,7 +9,7 @@ const items = [
 export default function EmergencyRow() {
   return (
     <section className="mx-auto mt-6 max-w-[1200px] rounded-2xl bg-red-200 p-4">
-      <h2 className="mb-3 text-xl font-bold text-red-700">জরুরি সেবা</h2>
+    <h2 className="mb-3 inline-block rounded-lg bg-red-300 px-4 py-2 text-xl font-bold text-red-500">জরুরি সেবা</h2>
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {items.map((item) => (
           <a

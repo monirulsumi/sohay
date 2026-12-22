@@ -11,7 +11,7 @@ const placeholders = {
 
 export default function SearchBar({ lang }: Props) {
   return (
-    <div className="bg-white">
+    <div className="sticky top-0 z-30 bg-white">
       <div className="mx-auto flex max-w-[1200px] items-center px-6 py-4">
         <div className="flex min-w-0 flex-1 items-center gap-3 rounded-l-full border-3 border-r-0 border-green-600 bg-white px-5 py-3">
           <Search className="h-6 w-6 shrink-0 text-green-700" />

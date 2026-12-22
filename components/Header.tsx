@@ -17,7 +17,7 @@ export default function Header({ lang, onToggleLang }: Props) {
   const t = texts[lang];
 
   return (
-    <header className="bg-green-700 px-6 py-4 text-white">
+    <header className="sticky top-0 z-10 bg-green-700 px-6 py-4 text-white">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between">
         <div className="flex items-center gap-3">
           <Globe className="h-12 w-12" />

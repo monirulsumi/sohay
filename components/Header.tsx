@@ -17,10 +17,10 @@ export default function Header({ lang, onToggleLang }: Props) {
   const t = texts[lang];
 
   return (
-    <header className="sticky top-0 z-50 rounded-b-3xl bg-green-600 px-6 py-4 text-white">
+    <header className="sticky top-0 z-50 rounded-b-3xl bg-green-700 px-6 py-2 text-white">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between">
         <div className="flex items-center gap-3">
-          <Globe className="h-12 w-12" />
+          <img src="/logo.png" alt="Sohay logo" className="h-20 w-20 shrink-0 object-contain" />
           <div id="header-brand">
             <span className="text-3xl font-bold">{t.brand}</span>
             <p className="text-sm">{t.tagline}</p>

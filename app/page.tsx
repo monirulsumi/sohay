@@ -39,7 +39,7 @@ export default function Home() {
       <MoreHelp />
       <JoinBanner />
       <ListenBar />
-      <BottomNav lang={lang} />
+      <BottomNav />
     </main>
   );
 }

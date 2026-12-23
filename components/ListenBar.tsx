@@ -20,7 +20,7 @@ export default function ListenBar() {
   }
 
  return (
-    <section className="mx-auto my-6 flex max-w-[1200px] flex-col items-center gap-4 rounded-2xl bg-green-200 from-amber-100 to-yellow-200 p-5 shadow-md sm:flex-row sm:justify-between">
+    <section className="mx-auto mt-5 mb-28 flex max-w-[1200px] flex-col items-center gap-4 rounded-2xl bg-green-200 from-amber-100 to-yellow-200 p-5 shadow-md sm:flex-row sm:justify-between">
       <div className="flex items-center gap-4">
         <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-3xl shadow">
           🎧

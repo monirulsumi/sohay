@@ -36,7 +36,7 @@ export default function Home() {
       </div>
       <ActionButtons lang={lang} />
       <EmergencyRow lang={lang} />
-      <MoreHelp />
+      <MoreHelp lang={lang} />
       <JoinBanner />
       <ListenBar />
       <BottomNav />

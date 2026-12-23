@@ -38,7 +38,7 @@ export default function Home() {
       <EmergencyRow lang={lang} />
       <MoreHelp lang={lang} />
       <JoinBanner lang={lang} />
-      <ListenBar />
+      <ListenBar lang={lang} />
       <BottomNav />
     </main>
   );

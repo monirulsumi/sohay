@@ -40,7 +40,8 @@ export default function Header({ lang, onToggleLang, notificationCount = 0 }: Pr
             {lang === "bn" ? "বাংলা" : "English"}
           </button>
 
-          <button
+           <a
+            href="/notifications"
             id="notification-button"
             className="relative rounded-full p-2 transition duration-200 hover:scale-110 hover:bg-green-800"
           >
@@ -50,7 +51,7 @@ export default function Header({ lang, onToggleLang, notificationCount = 0 }: Pr
                 {notificationCount}
               </span>
             )}
-          </button>
+             </a>
         </div>
       </div>
     </header>

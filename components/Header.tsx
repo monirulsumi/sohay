@@ -11,9 +11,10 @@ const texts = {
 type Props = {
   lang: "bn" | "en";
   onToggleLang: () => void;
+  notificationCount?: number;
 };
 
-export default function Header({ lang, onToggleLang }: Props) {
+export default function Header({ lang, onToggleLang, notificationCount = 0 }: Props) {
   const t = texts[lang];
 
   return (
@@ -44,9 +45,11 @@ export default function Header({ lang, onToggleLang }: Props) {
             className="relative rounded-full p-2 transition duration-200 hover:scale-110 hover:bg-green-800"
           >
             <Bell className="h-7 w-7" />
-            <span className="absolute right-0 top-0 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold">
-              3
-            </span>
+            {notificationCount > 0 && (
+              <span className="absolute right-0 top-0 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold">
+                {notificationCount}
+              </span>
+            )}
           </button>
         </div>
       </div>

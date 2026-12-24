@@ -4,11 +4,11 @@ const navText = {
 };
 
 const links = [
-  { icon: "🏠" },
-  { icon: "🔲" },
-  { icon: "🔔" },
-  { icon: "🌐" },
-  { icon: "👤" },
+  { icon: "🏠", href: "/" },
+  { icon: "🔲", href: "#" },
+  { icon: "🔔", href: "/notifications" },
+  { icon: "🌐", href: "#" },
+  { icon: "👤", href: "#" },
 ];
 
 export default function BottomNav({ lang }: { lang: "bn" | "en" }) {
@@ -20,7 +20,7 @@ export default function BottomNav({ lang }: { lang: "bn" | "en" }) {
         {links.map((link, index) => (
           <a
             key={index}
-            href="#"
+            href={link.href}
             className={`${index === 0 ? "bg-green-600 text-white" : "text-white hover:bg-green-400 hover:text-white"} rounded-2xl py-2 text-center text-xl font-bold transition active:scale-95`}
           >
             <span className="block text-2xl">{link.icon}</span>

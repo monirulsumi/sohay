@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const emergencyText = {
   bn: {
     title: "জরুরি সেবা",
@@ -9,12 +11,13 @@ const emergencyText = {
   },
 };
 
+// প্রতিটা বাটন সেবার বিবরণ পেজে নিয়ে যাবে, সেখান থেকে কল হবে
 const items = [
-  { icon: "🚑", href: "tel:999", color: "bg-red-600" },
-  { icon: "🩸", href: "#", color: "bg-rose-700" },
-  { icon: "🚒", href: "tel:102", color: "bg-orange-600" },
-  { icon: "👮", href: "tel:999", color: "bg-blue-700" },
-  { icon: "🧒", href: "tel:1098", color: "bg-green-700" },
+  { icon: "🚑", id: "ambulance", color: "bg-red-600" },
+  { icon: "🩸", id: "blood", color: "bg-rose-700" },
+  { icon: "🚒", id: "fire", color: "bg-orange-600" },
+  { icon: "👮", id: "police", color: "bg-blue-700" },
+  { icon: "🧒", id: "child", color: "bg-green-700" },
 ];
 
 export default function EmergencyRow({ lang }: { lang: "bn" | "en" }) {
@@ -27,14 +30,16 @@ export default function EmergencyRow({ lang }: { lang: "bn" | "en" }) {
       </h2>
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {items.map((item, i) => (
-          <a
-            key={i}
-            href={item.href}
-            className={`${item.color} rounded-xl p-3 text-center font-bold text-white transition hover:-translate-y-1 hover:shadow-lg active:scale-95`}
+          <Link
+            key={item.id}
+            href={`/services/${item.id}`}
+            className={`${item.color} rounded-xl p-3 text-center font-bold text-white transition hover:-translate-y-1 active:scale-95`}
           >
-            <span className="block text-3xl">{item.icon}</span>
+            <span className="block text-3xl" aria-hidden="true">
+              {item.icon}
+            </span>
             {t.items[i]}
-          </a>
+          </Link>
         ))}
       </div>
     </section>

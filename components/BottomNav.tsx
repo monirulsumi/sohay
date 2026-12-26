@@ -13,7 +13,7 @@ const links = [
   { icon: "🏠", href: "/" },
   { icon: "🔲", href: "/services" },
   { icon: "🔔", href: "/notifications" },
-  { icon: "🌐", href: "#" },
+  { icon: "🌐", href: "/global-help" },
   { icon: "👤", href: "#" },
 ];
 
@@ -29,7 +29,7 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-30 rounded-t-3xl bg-red-400 px-2 py-2">
+    <nav className="fixed bottom-0 left-0 right-0 z-30 rounded-t-3xl border-t border-gray-200 bg-white px-2 py-2">
       <div className="mx-auto grid max-w-[900px] grid-cols-5 gap-1">
         {links.map((link, index) => {
           const active = isActive(pathname, link.href);
@@ -42,10 +42,10 @@ export default function BottomNav() {
               className={`${
                 active
                   ? "bg-green-600 text-white"
-                  : "text-white hover:bg-green-400"
-              } rounded-2xl py-2 text-center text-xl font-bold transition active:scale-95`}
+                  : "text-gray-700 hover:bg-green-50"
+              } rounded-2xl py-2 text-center text-sm font-semibold transition active:scale-95`}
             >
-              <span className="block text-2xl">{link.icon}</span>
+              <span className="block text-xl">{link.icon}</span>
               {labels[index]}
             </Link>
           );

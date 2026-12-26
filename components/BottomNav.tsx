@@ -29,8 +29,8 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-30 rounded-t-3xl border-t border-gray-200 bg-white px-2 py-2">
-      <div className="mx-auto grid max-w-[900px] grid-cols-5 gap-1">
+    <nav className="fixed bottom-0 left-0 right-0 z-30 rounded-t-3xl border-t border-green-100 bg-green-400 px-2 py-2 backdrop-blur">
+      <div className="mx-auto grid max-w-4xl grid-cols-5 gap-1">
         {links.map((link, index) => {
           const active = isActive(pathname, link.href);
 
@@ -41,8 +41,8 @@ export default function BottomNav() {
               aria-current={active ? "page" : undefined}
               className={`${
                 active
-                  ? "bg-green-600 text-white"
-                  : "text-gray-700 hover:bg-green-50"
+                  ? "bg-green-700 text-white"
+                  : "text-green-50 text-white hover:bg-green-50 hover:text-black/80 active:bg-green-100 active:text-black/80"
               } rounded-2xl py-2 text-center text-sm font-semibold transition active:scale-95`}
             >
               <span className="block text-xl">{link.icon}</span>

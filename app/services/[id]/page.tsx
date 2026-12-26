@@ -8,11 +8,12 @@ import BottomNav from "@/components/BottomNav";
 import { useLanguage } from "@/lib/LanguageContext";
 import { services } from "@/lib/services";
 
-// প্রতিটা সেবার বিবরণ। নম্বর এখনও সরকারি সূত্রে যাচাই বাকি
+// প্রতিটা সেবার বিবরণ। ৯৯৯, ১০২ ও ১০৯৮ নম্বর সরকারি সূত্রে যাচাই করা হয়েছে।
 const details: Record<string, { bn: string; en: string; phone?: string }> = {
   ambulance: {
-    bn: "জরুরি অবস্থায় অ্যাম্বুলেন্সের জন্য যোগাযোগের তথ্য এখানে দেখানো হবে।",
-    en: "Ambulance contact details will be shown here in an emergency.",
+    bn: "জরুরি অবস্থায় অ্যাম্বুলেন্সের জন্য ৯৯৯ নম্বরে যোগাযোগ করুন।",
+    en: "For an ambulance in an emergency, call 999.",
+    phone: "999",
   },
   blood: {
     bn: "জরুরি রক্তের প্রয়োজনে রক্তদাতা খোঁজার সেবা এখানে আসবে।",

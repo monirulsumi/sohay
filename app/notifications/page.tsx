@@ -71,7 +71,7 @@ export default function GlobalHelpPage() {
         </section>
       </div>
 
-      <BottomNav lang={lang} />
+      <BottomNav />
     </main>
   );
 }

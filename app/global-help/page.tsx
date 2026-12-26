@@ -130,7 +130,7 @@ export default function GlobalHelpPage() {
         <p className="text-center text-sm text-gray-500">{t.callHint}</p>
       </div>
 
-      <BottomNav lang={lang} />
+      <BottomNav />
     </main>
   );
 }

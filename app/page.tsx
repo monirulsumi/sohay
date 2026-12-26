@@ -19,12 +19,12 @@ export default function Home() {
         <Header lang={lang} onToggleLang={toggleLang} />
         <SearchBar lang={lang} />
       </div>
-      <ActionButtons lang={lang} />
+      <ActionButtons />
       <EmergencyRow lang={lang} />
       <MoreHelp lang={lang} />
       <JoinBanner lang={lang} />
       <ListenBar lang={lang} />
-      <BottomNav lang={lang} />
+      <BottomNav />
     </main>
   );
 }

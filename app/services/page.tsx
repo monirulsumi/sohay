@@ -74,7 +74,7 @@ export default function ServicesPage() {
         )}
       </main>
 
-      <BottomNav lang={lang} />
+      <BottomNav />
     </div>
   );
 }

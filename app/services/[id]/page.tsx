@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Header from "@/components/Header";
@@ -77,8 +78,9 @@ const text = {
   },
 };
 
-export default function ServiceDetailPage() {
-  const { lang } = useLanguage();
+// আসল কাজ এই কম্পোনেন্টে। URL থেকে id এখানে পড়া হয়।
+function ServiceDetailContent() {
+  const { lang, toggleLang } = useLanguage();
   const params = useParams<{ id: string }>();
   const t = text[lang];
 
@@ -87,9 +89,9 @@ export default function ServiceDetailPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
-      <Header lang={lang} />
+      <Header lang={lang} onToggleLang={toggleLang} />
 
-      <main className="mx-auto max-w-[1200px] p-4">
+      <main className="mx-auto max-w-300 p-4">
         <Link
           href="/services"
           className="inline-block rounded-full px-3 py-2 font-medium text-green-700 hover:bg-green-50"
@@ -100,9 +102,7 @@ export default function ServiceDetailPage() {
         {!service ? (
           <p className="mt-6 text-center text-gray-500">{t.notFound}</p>
         ) : (
-          <section
-            className={`mt-4 rounded-2xl border p-6 ${service.color}`}
-          >
+          <section className={`mt-4 rounded-2xl border p-6 ${service.color}`}>
             <div className="flex items-center gap-3">
               <span className="text-5xl" aria-hidden="true">
                 {service.icon}
@@ -130,5 +130,14 @@ export default function ServiceDetailPage() {
 
       <BottomNav />
     </div>
+  );
+}
+
+// বাইরের পেজ: ভেতরের কম্পোনেন্টকে Suspense দিয়ে মুড়ে দেওয়া হয়েছে
+export default function ServiceDetailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-50" />}>
+      <ServiceDetailContent />
+    </Suspense>
   );
 }

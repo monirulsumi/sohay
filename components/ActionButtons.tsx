@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, Hand, Gift, Search, PackageOpen } from "lucide-react";
+import { useLanguage } from "@/lib/LanguageContext";
 
 const texts = {
   bn: {
@@ -25,10 +27,6 @@ const texts = {
   },
 };
 
-type Props = {
-  lang: "bn" | "en";
-};
-
 function ArrowBadge() {
   return (
     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/25 transition group-hover:bg-white/40">
@@ -37,33 +35,38 @@ function ArrowBadge() {
   );
 }
 
-export default function ActionButtons({ lang }: Props) {
+export default function ActionButtons() {
+  const { lang } = useLanguage();
   const t = texts[lang];
 
   const cards = [
     {
-      slug: "need-help",
+      id: "need-help",
+      href: "/need-help",
       title: t.needHelp,
       sub: t.needHelpSub,
       color: "bg-red-600 hover:bg-red-700",
       icon: Hand,
     },
     {
-      slug: "give-help",
+      id: "give-help",
+      href: "/give-help",
       title: t.giveHelp,
       sub: t.giveHelpSub,
       color: "bg-blue-600 hover:bg-blue-700",
       icon: Gift,
     },
     {
-      slug: "found-item",
+      id: "found-item",
+      href: "/found-item",
       title: t.found,
       sub: t.foundSub,
       color: "bg-green-600 hover:bg-green-700",
       icon: PackageOpen,
     },
     {
-      slug: "lost-item",
+      id: "lost-item",
+      href: "/lost-item",
       title: t.lost,
       sub: t.lostSub,
       color: "bg-orange-500 hover:bg-orange-600",
@@ -72,14 +75,15 @@ export default function ActionButtons({ lang }: Props) {
   ];
 
   return (
-    <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-4 px-6 py-6 md:grid-cols-2">
+    <div className="mx-auto grid max-w-300 grid-cols-1 gap-4 px-6 py-6 md:grid-cols-2">
       {cards.map((card) => {
         const Icon = card.icon;
         return (
-          <button
-            key={card.slug}
-            id={card.slug}
-            className={`group flex items-center justify-between rounded-2xl p-6 text-left text-white shadow-md transition duration-200 hover:scale-[1.02] hover:shadow-lg ${card.color}`}
+          <Link
+            key={card.id}
+            id={card.id}
+            href={card.href}
+            className={`group flex items-center justify-between rounded-2xl p-6 text-left text-white transition duration-200 hover:scale-[1.02] ${card.color}`}
           >
             <div className="flex items-center gap-4">
               <Icon className="h-12 w-12" />
@@ -89,7 +93,7 @@ export default function ActionButtons({ lang }: Props) {
               </div>
             </div>
             <ArrowBadge />
-          </button>
+          </Link>
         );
       })}
     </div>

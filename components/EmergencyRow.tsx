@@ -3,11 +3,25 @@ import Link from "next/link";
 const emergencyText = {
   bn: {
     title: "জরুরি সেবা",
-    items: ["অ্যাম্বুলেন্স", "রক্ত খুঁজুন", "ফায়ার সার্ভিস (১০২)", "পুলিশ (৯৯৯)", "শিশু সহায়তা (১০৯৮)"],
+    items: [
+      "অ্যাম্বুলেন্স",
+      "রক্ত খুঁজুন",
+      "ফায়ার সার্ভিস (১০২)",
+      "পুলিশ (৯৯৯)",
+      "শিশু সহায়তা (১০৯৮)",
+      "নারী হেল্পলাইন (১০৯)",
+    ],
   },
   en: {
     title: "Emergency Services",
-    items: ["Ambulance", "Find Blood", "Fire Service (102)", "Police (999)", "Child Helpline (1098)"],
+    items: [
+      "Ambulance",
+      "Find Blood",
+      "Fire Service (102)",
+      "Police (999)",
+      "Child Helpline (1098)",
+      "Women Helpline (109)",
+    ],
   },
 };
 
@@ -18,6 +32,7 @@ const items = [
   { icon: "🚒", id: "fire", color: "bg-orange-600" },
   { icon: "👮", id: "police", color: "bg-blue-700" },
   { icon: "🧒", id: "child", color: "bg-green-700" },
+  { icon: "👩", id: "women", color: "bg-purple-700" },
 ];
 
 export default function EmergencyRow({ lang }: { lang: "bn" | "en" }) {
@@ -28,7 +43,7 @@ export default function EmergencyRow({ lang }: { lang: "bn" | "en" }) {
       <h2 className="mb-3 inline-block rounded-lg bg-green-600 px-4 py-2 text-xl font-bold text-white">
         {t.title}
       </h2>
-      <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
         {items.map((item, i) => (
           <Link
             key={item.id}

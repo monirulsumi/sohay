@@ -8,7 +8,7 @@ import BottomNav from "@/components/BottomNav";
 import { useLanguage } from "@/lib/LanguageContext";
 import { services } from "@/lib/services";
 
-// প্রতিটা সেবার বিবরণ। ৯৯৯, ১০২ ও ১০৯৮ নম্বর সরকারি সূত্রে যাচাই করা হয়েছে।
+// প্রতিটা সেবার বিবরণ। ৯৯৯, ১০২, ১০৯ ও ১০৯৮ নম্বর সরকারি সূত্রে যাচাই করা হয়েছে।
 const details: Record<string, { bn: string; en: string; phone?: string }> = {
   ambulance: {
     bn: "জরুরি অবস্থায় অ্যাম্বুলেন্সের জন্য ৯৯৯ নম্বরে যোগাযোগ করুন।",
@@ -33,6 +33,11 @@ const details: Record<string, { bn: string; en: string; phone?: string }> = {
     bn: "শিশুর নিরাপত্তা ও সহায়তার জন্য যোগাযোগ করুন।",
     en: "Contact for child safety and support.",
     phone: "1098",
+  },
+  women: {
+    bn: "নারী নির্যাতনের শিকার হলে বা বিপদে পড়লে সহায়তার জন্য যোগাযোগ করুন।",
+    en: "If a woman faces violence or danger, contact for help.",
+    phone: "109",
   },
   lost: {
     bn: "হারানো জিনিসের খোঁজ ও তথ্য দেওয়ার সেবা এখানে আসবে।",

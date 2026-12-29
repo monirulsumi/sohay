@@ -32,16 +32,16 @@ const moreHelpText = {
 };
 
 const services = [
-  { icon: "🩺" },
-  { icon: "🎓" },
-  { icon: "🏠" },
-  { icon: "⚖️" },
-  { icon: "🍲" },
-  { icon: "♿" },
-  { icon: "💚" },
-  { icon: "💧" },
-  { icon: "🤲" },
-  { icon: "👥" },
+  { id: "medical", icon: "🩺" },
+  { id: "education", icon: "🎓" },
+  { id: "shelter", icon: "🏠" },
+  { id: "legal", icon: "⚖️" },
+  { id: "food", icon: "🍲" },
+  { id: "disability", icon: "♿" },
+  { id: "health-mental", icon: "💚" },
+  { id: "water", icon: "💧" },
+  { id: "disaster", icon: "🤲" },
+  { id: "volunteer", icon: "👥" },
 ];
 
 export default function MoreHelp({ lang }: { lang: "bn" | "en" }) {
@@ -55,8 +55,8 @@ export default function MoreHelp({ lang }: { lang: "bn" | "en" }) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {services.map((service, i) => (
           <a
-            key={i}
-            href="#"
+            key={service.id}
+            href={`/more-help/${service.id}`}
             className="rounded-xl border border-green-400 bg-green-100 p-3 text-center font-bold text-green-900 transition hover:-translate-y-1 hover:bg-green-300 hover:shadow-lg active:scale-95"
           >
             <span className="block text-3xl">{service.icon}</span>

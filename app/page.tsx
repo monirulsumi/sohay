@@ -1,13 +1,12 @@
 "use client";
 
 import Header from "@/components/Header";
-import SearchBar from "@/components/SearchBar";
+import BottomNav from "@/components/BottomNav";
 import ActionButtons from "@/components/ActionButtons";
 import EmergencyRow from "@/components/EmergencyRow";
 import MoreHelp from "@/components/MoreHelp";
 import JoinBanner from "@/components/JoinBanner";
 import ListenBar from "@/components/ListenBar";
-import BottomNav from "@/components/BottomNav";
 import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Home() {
@@ -15,14 +14,15 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-white">
-      <div className="sticky top-0 z-30 bg-white pb-3 shadow-md">
-        <Header lang={lang} onToggleLang={toggleLang} />
-        <SearchBar lang={lang} />
+      <Header lang={lang} onToggleLang={toggleLang} />
+
+      <div className="mx-auto max-w-[1200px] space-y-8 p-4 pb-28 md:p-6">
+        <ActionButtons />
+        <EmergencyRow lang={lang} />
+        <MoreHelp lang={lang} />
+        <JoinBanner lang={lang} />
       </div>
-      <ActionButtons />
-      <EmergencyRow lang={lang} />
-      <MoreHelp lang={lang} />
-      <JoinBanner lang={lang} />
+
       <ListenBar lang={lang} />
       <BottomNav />
     </main>

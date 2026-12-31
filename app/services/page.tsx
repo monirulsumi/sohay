@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -22,9 +23,10 @@ const text = {
   },
 };
 
-export default function ServicesPage() {
+function ServicesContent() {
   const { lang, toggleLang } = useLanguage();
-  const [query, setQuery] = useState("");
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState(searchParams.get("q") ?? "");
 
   const t = text[lang];
   const search = query.trim().toLowerCase();
@@ -76,5 +78,13 @@ export default function ServicesPage() {
 
       <BottomNav />
     </div>
+  );
+}
+
+export default function ServicesPage() {
+  return (
+    <Suspense fallback={null}>
+      <ServicesContent />
+    </Suspense>
   );
 }

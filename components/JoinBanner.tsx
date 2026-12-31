@@ -35,7 +35,7 @@ export default function JoinBanner({ lang }: { lang: "bn" | "en" }) {
         ))}
       </div>
 
-      <a href="#" className="shrink-0 rounded-full bg-green-800 px-7 py-3 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-green-900 active:scale-95">
+      <a href="/signup" className="shrink-0 rounded-full bg-green-800 px-7 py-3 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-green-900 active:scale-95">
         {t.button}
       </a>
     </section>

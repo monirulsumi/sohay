@@ -24,15 +24,20 @@ export default function ListenBar({ lang }: { lang: "bn" | "en" }) {
   const t = listenText[lang];
 
   function toggle() {
+    // ব্রাউজার যদি এই ফিচার সমর্থন না করে, কিছু না করা
+    if (!window.speechSynthesis) return;
+
     window.speechSynthesis.cancel();
     if (speaking) {
       setSpeaking(false);
       return;
     }
+
     const text = document.querySelector("main")?.innerText ?? "";
     const voice = new SpeechSynthesisUtterance(text);
     voice.lang = t.voiceLang;
     voice.onend = () => setSpeaking(false);
+    voice.onerror = () => setSpeaking(false);
     window.speechSynthesis.speak(voice);
     setSpeaking(true);
   }

@@ -16,6 +16,10 @@ const T = {
     email: "ইমেইল",
     emailPh: "example@email.com",
     dob: "জন্মতারিখ",
+    district: "জেলা",
+    districtPh: "যেমন: ঢাকা",
+    phone: "ফোন নম্বর",
+    phonePh: "017XXXXXXXX",
     password: "পাসওয়ার্ড",
     passwordPh: "কমপক্ষে ৬ অক্ষর",
     confirm: "পাসওয়ার্ড নিশ্চিত করুন",
@@ -49,6 +53,10 @@ const T = {
     email: "Email",
     emailPh: "example@email.com",
     dob: "Date of birth",
+    district: "District",
+    districtPh: "e.g. Dhaka",
+    phone: "Phone number",
+    phonePh: "017XXXXXXXX",
     password: "Password",
     passwordPh: "At least 6 characters",
     confirm: "Confirm password",
@@ -137,6 +145,8 @@ export default function SignupPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [dob, setDob] = useState("");
+  const [district, setDistrict] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -153,7 +163,15 @@ export default function SignupPage() {
     setError("");
     setSuccess("");
 
-    if (!fullName.trim() || !email.trim() || !dob || !password || !confirmPassword) {
+    if (
+      !fullName.trim() ||
+      !email.trim() ||
+      !dob ||
+      !district.trim() ||
+      !phone.trim() ||
+      !password ||
+      !confirmPassword
+    ) {
       setError(t.errEmpty);
       return;
     }
@@ -183,7 +201,12 @@ export default function SignupPage() {
       email: email.trim(),
       password,
       options: {
-        data: { full_name: fullName.trim(), date_of_birth: dob },
+        data: {
+          full_name: fullName.trim(),
+          date_of_birth: dob,
+          district: district.trim(),
+          phone: phone.trim(),
+        },
       },
     });
     setLoading(false);
@@ -201,6 +224,8 @@ export default function SignupPage() {
     setFullName("");
     setEmail("");
     setDob("");
+    setDistrict("");
+    setPhone("");
     setPassword("");
     setConfirmPassword("");
     setAgree(false);
@@ -278,6 +303,33 @@ export default function SignupPage() {
                 autoComplete="bday"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
+                style={inputStyle}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="district" style={labelStyle}>{t.district}</label>
+              <input
+                id="district"
+                name="district"
+                type="text"
+                placeholder={t.districtPh}
+                value={district}
+                onChange={(e) => setDistrict(e.target.value)}
+                style={inputStyle}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="phone" style={labelStyle}>{t.phone}</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                placeholder={t.phonePh}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
                 style={inputStyle}
               />
             </div>
